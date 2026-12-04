@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адмін-панель — Спортивний портал Києва та Київщини</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Логотип">
+        <span>
+          <span class="brand-title">Кабінет редактора</span>
+          <span class="brand-sub">Управління новинами, анонсами та сайтом</span>
+        </span>
+      </a>
+      <div class="masthead-actions">
+        <span id="connPill" class="conn-pill demo" style="display:none;"></span>
+        <a href="index.html" target="_blank" class="btn btn-outline btn-sm">Відкрити сайт ↗</a>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm" style="display:none;">Вийти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <div id="statusBox" class="admin-status" role="status" aria-live="polite"></div>
+
+    <!-- LOGIN SCREEN -->
+    <section class="admin-card" id="loginCard">
+      <h2>Вхід у кабінет редактора</h2>
+      <p class="admin-hint">
+        Вставте ключ доступу (GitHub Token), який вам видав адміністратор. Браузер запам’ятає його, і надалі ви зможете публікувати новини в один клік — сайт оновлюється автоматично за 30–60 секунд.
+      </p>
+
+      <form id="loginForm" class="form-grid" style="max-width:640px;">
+        <div class="field form-full">
+          <label for="ghToken">Ключ доступу (GitHub Token)</label>
+          <input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off">
+        </div>
+
+        <details class="form-full" id="repoDetails" style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;">
+          <summary style="cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink);">
+            Параметри репозиторію <span id="autoDetectHint" style="color:var(--text-muted);font-weight:500;">(визначаються автоматично на GitHub Pages)</span>
+          </summary>
+          <div class="form-grid" style="margin-top:12px;">
+            <div class="field">
+              <label for="ghOwner">Власник (GitHub username)</label>
+              <input type="text" id="ghOwner" placeholder="username">
+            </div>
+            <div class="field">
+              <label for="ghRepo">Назва репозиторію</label>
+              <input type="text" id="ghRepo" placeholder="kyiv-sport-news">
+            </div>
+            <div class="field">
+              <label for="ghBranch">Гілка (branch)</label>
+              <input type="text" id="ghBranch" value="main" placeholder="main">
+            </div>
+          </div>
+        </details>
+
+        <div class="form-full" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+          <button type="submit" class="btn btn-primary">Увійти та підключити сайт</button>
+          <button type="button" id="demoModeBtn" class="btn btn-outline">Тестовий перегляд (без збереження)</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ADMIN WORKSPACE -->
+    <div id="adminWorkspace" style="display:none;">
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-tab="news">Новини</button>
+        <button type="button" class="admin-tab" data-tab="announcements">Анонси подій</button>
+        <button type="button" class="admin-tab" data-tab="settings">Налаштування сайту</button>
+        <button type="button" class="admin-tab" data-tab="help">Інструкція</button>
+      </div>
+
+      <!-- TAB 1: NEWS -->
+      <section id="tab-news">
+        <div class="admin-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+            <h2 id="newsFormHeading">Додати нову новину</h2>
+            <button type="button" id="cancelEditNewsBtn" class="btn btn-outline btn-sm" style="display:none;">Скасувати редагування</button>
+          </div>
+          <p class="admin-hint">Заповніть поля нижче та натисніть «Опублікувати». Фото автоматично стискається для швидкого завантаження сайту.</p>
+
+          <form id="newsForm" class="form-grid">
+            <input type="hidden" id="editNewsId">
+
+            <div class="field form-full">
+              <label for="nTitle">Заголовок новини *</label>
+              <input type="text" id="nTitle" placeholder="Наприклад: Київщина здобула 5 медалей на Чемпіонаті України..." required>
+            </div>
+
+            <div class="field">
+              <label for="nCategory">Рубрика *</label>
+              <select id="nCategory" required>
+                <option value="combat" selected>Єдиноборства</option>
+                <option value="boxing">Бокс</option>
+                <option value="football">Футбол</option>
+                <option value="team">Ігрові види</option>
+                <option value="veteran">Ветеранський спорт</option>
+                <option value="other">Інші види</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="nDate">Дата публікації *</label>
+              <input type="date" id="nDate" required>
+            </div>
+
+            <div class="field">
+              <label for="nLocation">Місто / локація</label>
+              <input type="text" id="nLocation" placeholder="Наприклад: м. Київ або м. Ірпінь · Київщина">
+            </div>
+
+            <div class="field">
+              <label for="nBadge">Короткий бейдж (необов’язково)</label>
+              <input type="text" id="nBadge" placeholder="Наприклад: Золото ЧУ або 150 учасників">
+            </div>
+
+            <div class="field">
+              <label for="nImageFile">Завантажити фото з комп’ютера / телефону</label>
+              <input type="file" id="nImageFile" accept="image/*">
+              <span class="field-help" id="uploadInfo">Автоматично зменшується до 1280px (JPEG) і зберігається на сайт.</span>
+              <div class="upload-preview" id="uploadPreview"><img id="uploadPreviewImg" alt="Прев'ю фото"></div>
+            </div>
+
+            <div class="field">
+              <label for="nImageUrl">Або шлях / посилання на фото</label>
+              <input type="text" id="nImageUrl" placeholder="https://... або завантажте файл ліворуч">
+              <span class="field-help">Заповнюється автоматично при редагуванні або якщо фото не завантажуєте.</span>
+            </div>
+
+            <div class="field form-full">
+              <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;">
+                <input type="checkbox" id="nFeatured" style="width:auto;">
+                <span>Закріпити як «Головну новину» на самому верху сайту</span>
+              </label>
+            </div>
+
+            <div class="field form-full">
+              <label for="nExcerpt">Короткий анонс (2–3 речення для стрічки) *</label>
+              <textarea id="nExcerpt" style="min-height:76px;" placeholder="Коротко суть новини для картки на головній сторінці..." required></textarea>
+            </div>
+
+            <div class="field form-full">
+              <label for="nContent">Повний текст статті * (нові абзаци через Enter)</label>
+              <textarea id="nContent" style="min-height:170px;" placeholder="Основний текст статті. Розділяйте абзаци порожнім рядком..." required></textarea>
+            </div>
+
+            <div class="field form-full">
+              <label for="nQuote">Цитата (необов’язково)</label>
+              <input type="text" id="nQuote" placeholder="Пряма мова тренера, спортсмена або організатора">
+            </div>
+
+            <div class="field form-full">
+              <label for="nResults">Ключові результати / призери (кожен з нового рядка, необов’язково)</label>
+              <textarea id="nResults" style="min-height:80px;" placeholder="Іван Іваненко — 1 місце (Золото)&#10;Марія Петренко — 2 місце (Срібло)"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="nSourceName">Джерело матеріалу (назва)</label>
+              <input type="text" id="nSourceName" placeholder="Наприклад: Київська ОДА або Пресслужба клубу">
+            </div>
+
+            <div class="field">
+              <label for="nSourceUrl">Посилання на першоджерело (необов’язково)</label>
+              <input type="url" id="nSourceUrl" placeholder="https://...">
+            </div>
+
+            <div class="form-full" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+              <button type="submit" id="publishNewsBtn" class="btn btn-primary">Опублікувати новину</button>
+              <button type="button" id="resetNewsBtn" class="btn btn-outline">Очистити форму</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <h2>Опубліковані новини (<span id="adminNewsCount">0</span>)</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input type="search" id="adminNewsSearch" placeholder="Пошук у списку..." style="padding:7px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);font-size:13.5px;min-width:200px;">
+              <button type="button" id="refreshBtn" class="btn btn-outline btn-sm">Оновити список</button>
+            </div>
+          </div>
+          <div class="admin-list" id="adminNewsList"></div>
+          <div style="margin-top:14px;text-align:center;" id="adminMoreWrap">
+            <button type="button" id="adminMoreBtn" class="btn btn-outline btn-sm" style="display:none;">Показати ще</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ANNOUNCEMENTS -->
+      <section id="tab-announcements" style="display:none;">
+        <div class="admin-card">
+          <h2>Додати анонс у праву колонку</h2>
+          <p class="admin-hint">Анонси відображаються у блоці «Анонси регіону» на головній сторінці.</p>
+          <form id="annForm" class="form-grid">
+            <div class="field">
+              <label for="aBadge">Мітка (напр. Київ · Бокс) *</label>
+              <input type="text" id="aBadge" placeholder="Київ · Турнір" required>
+            </div>
+            <div class="field">
+              <label for="aDate">Дата *</label>
+              <input type="text" id="aDate" placeholder="15 грудня 2026" required>
+            </div>
+            <div class="field form-full">
+              <label for="aTitle">Назва події *</label>
+              <input type="text" id="aTitle" placeholder="Відкритий кубок Київщини з..." required>
+            </div>
+            <div class="field form-full">
+              <label for="aText">Короткий опис *</label>
+              <textarea id="aText" style="min-height:74px;" placeholder="Де пройде, хто може взяти участь..." required></textarea>
+            </div>
+            <div class="form-full">
+              <button type="submit" class="btn btn-primary">Додати анонс і зберегти</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2 style="margin-bottom:14px;">Активні анонси</h2>
+          <div class="admin-list" id="adminAnnList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SITE SETTINGS -->
+      <section id="tab-settings" style="display:none;">
+        <div class="admin-card">
+          <h2>Налаштування порталу та контакти редакції</h2>
+          <p class="admin-hint">Ви можете самі змінити назву сайту, підзаголовок, посилання на Telegram, Instagram, Facebook, пошту чи телефон — зміни одразу оновлять сайт.</p>
+
+          <form id="settingsForm" class="form-grid">
+            <div class="field">
+              <label for="sName">Назва сайту</label>
+              <input type="text" id="sName" required>
+            </div>
+            <div class="field">
+              <label for="sTagline">Підзаголовок у шапці</label>
+              <input type="text" id="sTagline">
+            </div>
+            <div class="field">
+              <label for="sRegion">Регіон у верхній смужці</label>
+              <input type="text" id="sRegion">
+            </div>
+            <div class="field">
+              <label for="sPhone">Телефон редакції</label>
+              <input type="text" id="sPhone">
+            </div>
+            <div class="field">
+              <label for="sEmail">Email редакції</label>
+              <input type="email" id="sEmail">
+            </div>
+            <div class="field">
+              <label for="sTgUrl">Посилання на Telegram (https://t.me/...)</label>
+              <input type="url" id="sTgUrl">
+            </div>
+            <div class="field">
+              <label for="sTgLabel">Текст кнопки Telegram</label>
+              <input type="text" id="sTgLabel">
+            </div>
+            <div class="field">
+              <label for="sIgUrl">Посилання на Instagram</label>
+              <input type="url" id="sIgUrl">
+            </div>
+            <div class="field">
+              <label for="sFbUrl">Посилання на Facebook</label>
+              <input type="url" id="sFbUrl">
+            </div>
+            <div class="field">
+              <label for="sEdTitle">Заголовок блоку «Надіслати новину»</label>
+              <input type="text" id="sEdTitle">
+            </div>
+            <div class="field form-full">
+              <label for="sEdText">Текст блоку «Надіслати новину»</label>
+              <textarea id="sEdText" style="min-height:72px;"></textarea>
+            </div>
+            <div class="field form-full">
+              <label for="sFooter">Підпис у підвалі (футері) сайту</label>
+              <input type="text" id="sFooter">
+            </div>
+            <div class="form-full" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">Зберегти налаштування на сайті</button>
+              <button type="button" id="backupBtn" class="btn btn-outline">Завантажити резервну копію (JSON)</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 4: HELP GUIDE -->
+      <section id="tab-help" style="display:none;">
+        <div class="admin-card">
+          <h2>Коротка інструкція для редактора</h2>
+          <div style="display:grid;gap:14px;margin-top:14px;font-size:15px;line-height:1.65;">
+            <p><strong>1. Як додати новину:</strong> відкрийте вкладку «Новини», введіть заголовок, виберіть рубрику і дату, оберіть фото з комп’ютера або телефону, вставте короткий анонс і повний текст статті, натисніть <strong>«Опублікувати новину»</strong>.</p>
+            <p><strong>2. Коли новина з’явиться на сайті:</strong> сайт працює на GitHub Pages, тому після збереження оновлення публікується автоматично протягом <strong>30–60 секунд</strong>. Щоб побачити зміни одразу, оновіть головну сторінку.</p>
+            <p><strong>3. Як виправити помилку або видалити новину:</strong> прокрутіть вниз до списку «Опубліковані новини» та натисніть <strong>«Редагувати»</strong> або <strong>«Видалити»</strong>. При редагуванні фото залишається старим, якщо не завантажувати нове.</p>
+            <p><strong>4. Як змінити назву сайту, Telegram чи анонси:</strong> усе редагується самостійно у вкладках <strong>«Анонси подій»</strong> та <strong>«Налаштування сайту»</strong>.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

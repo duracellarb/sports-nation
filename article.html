@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новина — Спорт Києва та Київської області</title>
+  <meta name="description" content="Спортивні новини Києва та Київської області.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">
+        <span class="live-dot"></span>
+        <span id="regionLabel">Київ та Київська область · Спортивний інформаційний портал</span>
+      </div>
+      <div class="top-strip-links">
+        <a href="index.html#editorial">Надіслати новину</a>
+        <a href="admin.html">Кабінет редактора</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Логотип порталу">
+        <span>
+          <span class="brand-title" id="siteName">Спортивна Нація · Новини</span>
+          <span class="brand-sub" id="siteTagline">Спортивний портал Києва та Київської області</span>
+        </span>
+      </a>
+      <div class="masthead-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">← Усі новини</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="index.html">Головна</a>
+        <span>/</span>
+        <span id="crumbCat">Новини</span>
+        <span>/</span>
+        <span id="crumbTitle">Матеріал</span>
+      </div>
+
+      <div class="portal-grid">
+        <div>
+          <article class="article-card" id="articleContainer"></article>
+
+          <section class="related-section">
+            <h2>Читайте також</h2>
+            <div class="news-grid" id="relatedGrid"></div>
+          </section>
+        </div>
+
+        <aside class="sidebar">
+          <section class="widget">
+            <h3 class="widget-title">Останні новини</h3>
+            <div class="ticker-list" id="latestTicker"></div>
+          </section>
+
+          <section class="widget widget-editorial">
+            <h3 class="widget-title" id="editorialTitle">Надіслати новину в редакцію</h3>
+            <p id="editorialText">Маєте новину про змагання у Києві чи області? Надсилайте нам у Telegram або на пошту.</p>
+            <div class="editorial-actions">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-tg btn-block" id="editorialTgBtn">Написати в Telegram</a>
+              <a href="#" class="btn btn-outline btn-block" id="editorialEmailBtn">Надіслати на пошту</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="brand footer-brand">
+          <img src="assets/logo.png" alt="Логотип порталу">
+          <span>
+            <span class="brand-title" id="footerSiteName">Спортивна Нація · Новини</span>
+            <span class="brand-sub" id="footerSiteTagline">Спортивний портал Києва та Київської області</span>
+          </span>
+        </a>
+        <div class="footer-nav">
+          <a href="#" target="_blank" rel="noopener noreferrer" id="footerTg">Telegram</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" id="footerIg">Instagram</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" id="footerFb">Facebook</a>
+          <a href="tel:+380730854290" id="footerPhone">+38 (073) 085-42-90</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerNote">© 2026 Спортивний інформаційний портал Києва та Київської області.</span>
+        <a href="admin.html" class="footer-admin-link">Вхід для редактора (Адмін-панель)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/portal.js"></script>
+</body>
+</html>

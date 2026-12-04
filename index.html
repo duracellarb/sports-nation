@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Спортивна Нація · Новини — Спорт Києва та Київської області</title>
+  <meta name="description" content="Спортивний новинний портал Києва та Київської області: свіжі новини 2026 року, результати чемпіонатів, єдиноборства, ігрові види та ветеранський спорт.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- TOP UTILITY STRIP -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">
+        <span class="live-dot"></span>
+        <span id="regionLabel">Київ та Київська область · Спортивний інформаційний портал</span>
+      </div>
+      <div class="top-strip-links">
+        <a href="#editorial">Надіслати новину</a>
+        <a href="admin.html">Кабінет редактора</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MASTHEAD HEADER -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Логотип порталу">
+        <span>
+          <span class="brand-title" id="siteName">Спортивна Нація · Новини</span>
+          <span class="brand-sub" id="siteTagline">Спортивний портал Києва та Київської області</span>
+        </span>
+      </a>
+
+      <div class="masthead-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="searchInput" placeholder="Пошук новин: Київ, Ірпінь, бокс, Абу-Дабі...">
+      </div>
+
+      <div class="masthead-actions">
+        <a href="#editorial" class="btn btn-primary btn-sm">Надіслати новину</a>
+      </div>
+    </div>
+
+    <div class="cat-bar">
+      <div class="container">
+        <nav class="cat-nav" id="categoryNav" aria-label="Рубрики новин">
+          <button type="button" class="cat-pill active" data-cat="all">Усі новини</button>
+          <button type="button" class="cat-pill" data-cat="combat">Єдиноборства</button>
+          <button type="button" class="cat-pill" data-cat="boxing">Бокс</button>
+          <button type="button" class="cat-pill" data-cat="football">Футбол</button>
+          <button type="button" class="cat-pill" data-cat="team">Ігрові види</button>
+          <button type="button" class="cat-pill" data-cat="veteran">Ветеранський спорт</button>
+          <button type="button" class="cat-pill" data-cat="other">Інші види</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN NEWSROOM -->
+  <main class="portal-main">
+    <div class="container">
+      <div class="portal-grid">
+        <!-- LEFT / MAIN COLUMN -->
+        <div>
+          <div id="leadStorySlot"></div>
+
+          <div class="feed-toolbar">
+            <h2 id="feedHeading">Останні спортивні новини</h2>
+            <div class="feed-toolbar-right">
+              <select id="monthFilter" class="month-select" aria-label="Фільтр за місяцем 2026 року">
+                <option value="all">Усі місяці 2026</option>
+                <option value="2026-12">Грудень 2026</option>
+                <option value="2026-11">Листопад 2026</option>
+                <option value="2026-10">Жовтень 2026</option>
+                <option value="2026-09">Вересень 2026</option>
+                <option value="2026-08">Серпень 2026</option>
+                <option value="2026-07">Липень 2026</option>
+                <option value="2026-06">Червень 2026</option>
+                <option value="2026-05">Травень 2026</option>
+                <option value="2026-04">Квітень 2026</option>
+                <option value="2026-03">Березень 2026</option>
+                <option value="2026-02">Лютий 2026</option>
+                <option value="2026-01">Січень 2026</option>
+              </select>
+              <span class="feed-count" id="feedCount"></span>
+            </div>
+          </div>
+
+          <div class="news-grid" id="newsGrid"></div>
+          <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+            <button type="button" class="btn btn-outline" id="loadMoreBtn">Показати ще новини</button>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="sidebar">
+          <section class="widget">
+            <h3 class="widget-title">Стрічка новин</h3>
+            <div class="ticker-list" id="latestTicker"></div>
+          </section>
+
+          <section class="widget">
+            <h3 class="widget-title">Анонси регіону</h3>
+            <div class="ann-list" id="announcementsList"></div>
+          </section>
+
+          <section class="widget widget-editorial" id="editorial">
+            <h3 class="widget-title" id="editorialTitle">Надіслати новину в редакцію</h3>
+            <p id="editorialText">Представляєте спортивний клуб, ДЮСШ або федерацію Києва чи області? Надсилайте результати турнірів, фото й анонси — опублікуємо на порталі.</p>
+            <div class="editorial-actions">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-tg btn-block" id="editorialTgBtn">Написати в Telegram</a>
+              <a href="#" class="btn btn-outline btn-block" id="editorialEmailBtn">Надіслати на пошту</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="brand footer-brand">
+          <img src="assets/logo.png" alt="Логотип порталу">
+          <span>
+            <span class="brand-title" id="footerSiteName">Спортивна Нація · Новини</span>
+            <span class="brand-sub" id="footerSiteTagline">Спортивний портал Києва та Київської області</span>
+          </span>
+        </a>
+        <div class="footer-nav">
+          <a href="#" target="_blank" rel="noopener noreferrer" id="footerTg">Telegram</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" id="footerIg">Instagram</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" id="footerFb">Facebook</a>
+          <a href="tel:+380730854290" id="footerPhone">+38 (073) 085-42-90</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerNote">© 2026 Спортивний інформаційний портал Києва та Київської області.</span>
+        <a href="admin.html" class="footer-admin-link">Вхід для редактора (Адмін-панель)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/portal.js"></script>
+</body>
+</html>
